@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>수지 기독 어린이정원 | Suji Christian Kinder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS Variables ─── */
+    :root {
+      --pink:   #F5D2D2;
+      --yellow: #F8F7BA;
+      --green:  #BDE3C3;
+      --blue:   #A3CCDA;
+      --bg:     #fcfbf6;
+      --dark:   #3a3228;
+      --mid:    #7a6e65;
+      --light:  #b5aca4;
+      --white:  #ffffff;
+      --header-h: 72px;
+      --radius: 20px;
+      --shadow: 0 8px 32px rgba(58,50,40,0.10);
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── HEADER ─── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: var(--header-h);
+      background: rgba(252,251,246,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid rgba(165,204,218,0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px;
+      transition: box-shadow 0.3s;
+    }
+    header.scrolled { box-shadow: 0 2px 20px rgba(58,50,40,0.10); }
+    .logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--green) 100%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 2px 12px rgba(245,210,210,0.5);
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-text .name { font-size: 15px; font-weight: 800; color: var(--dark); letter-spacing: -0.3px; }
+    .logo-text .sub  { font-size: 10px; font-weight: 500; color: var(--mid); letter-spacing: 0.5px; }
+
+    nav { display: flex; align-items: center; gap: 4px; }
+    nav a {
+      padding: 8px 14px;
+      border-radius: 50px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--mid);
+      transition: background 0.2s, color 0.2s;
+      white-space: nowrap;
+    }
+    nav a:hover { background: var(--pink); color: var(--dark); }
+
+    /* Hamburger */
+    .ham-btn {
+      display: none;
+      flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer;
+      padding: 6px;
+    }
+    .ham-btn span {
+      display: block; width: 24px; height: 2px;
+      background: var(--dark); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(252,251,246,0.98);
+      flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      padding-top: var(--header-h);
+    }
+    .mobile-nav a {
+      font-size: 22px; font-weight: 700; color: var(--dark);
+      padding: 10px 24px; border-radius: 50px;
+      transition: background 0.2s;
+    }
+    .mobile-nav a:hover { background: var(--pink); }
+    .mobile-nav.open { display: flex; }
+
+    /* ─── SECTIONS SHARED ─── */
+    section { padding: 100px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 14px; border-radius: 50px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px; color: var(--mid); max-width: 560px;
+      line-height: 1.8;
+    }
+
+    /* ─── PAGE 1: HOME HERO ─── */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 0;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('images/homebackgroundimage.jpg');
+      background-size: cover; background-position: center;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(252,251,246,0.55) 0%,
+        rgba(245,210,210,0.35) 50%,
+        rgba(189,227,195,0.45) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 24px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.80);
+      border: 1.5px solid var(--green);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 13px; font-weight: 600; color: var(--dark);
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge span { font-size: 16px; }
+    .hero-title {
+      font-size: clamp(26px, 5.5vw, 60px);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -1.5px;
+      color: var(--dark);
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, #e08080, #80c490);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(15px, 2.5vw, 20px);
+      color: var(--mid);
+      margin-bottom: 40px;
+      font-weight: 500;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 14px 32px; border-radius: 50px;
+      background: var(--dark); color: white;
+      font-size: 14px; font-weight: 700;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(58,50,40,0.25); }
+    .btn-secondary {
+      padding: 14px 32px; border-radius: 50px;
+      background: rgba(255,255,255,0.80);
+      border: 1.5px solid var(--pink);
+      color: var(--dark);
+      font-size: 14px; font-weight: 700;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { background: var(--pink); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px;
+      font-size: 11px; color: var(--mid); font-weight: 600; letter-spacing: 1.5px;
+    }
+    .scroll-arrow { animation: bounce 2s infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+    /* ─── PAGE: ABOUT (원장 인사말 + 소개) ─── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-placeholder {
+      width: 100%; aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--pink) 100%);
+      border-radius: 32px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .about-img-placeholder img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 32px;
+    }
+    .about-deco {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 100px; height: 100px;
+      background: var(--green); border-radius: 50%;
+      opacity: 0.5; z-index: -1;
+    }
+    .about-quote {
+      font-size: 22px; font-weight: 700; line-height: 1.5;
+      color: var(--dark); margin-bottom: 20px;
+      position: relative; padding-left: 20px;
+    }
+    .about-quote::before {
+      content: '';
+      position: absolute; left: 0; top: 4px;
+      width: 4px; height: calc(100% - 8px);
+      background: linear-gradient(to bottom, var(--pink), var(--green));
+      border-radius: 2px;
+    }
+    .about-body { color: var(--mid); margin-bottom: 24px; }
+    .about-name { font-size: 14px; font-weight: 700; color: var(--dark); }
+    .about-role { font-size: 12px; color: var(--light); }
+
+    /* Value chips */
+    .value-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .chip {
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 12px; font-weight: 700;
+    }
+
+    /* ─── PAGE 2: CURRICULUM OVERVIEW ─── */
+    #curriculum { background: var(--bg); }
+    .curriculum-intro { text-align: center; margin-bottom: 56px; }
+    .curriculum-intro .section-desc { margin: 0 auto; }
+
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .curr-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 36px 20px;
+      border-radius: var(--radius);
+      cursor: pointer; border: none;
+      font-family: 'Pretendard', sans-serif;
+      transition: transform 0.25s, box-shadow 0.25s;
+      text-align: center;
+    }
+    .curr-btn:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .curr-btn .curr-icon { font-size: 36px; }
+    .curr-btn .curr-name { font-size: 18px; font-weight: 800; color: var(--dark); }
+    .curr-btn .curr-short { font-size: 12px; color: var(--mid); line-height: 1.5; }
+
+    /* ─── CURRICULUM DETAIL PAGES ─── */
+    .curr-detail { display: none; padding: 100px 0; }
+    .curr-detail.active { display: block; }
+    .detail-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--mid);
+      cursor: pointer; border: none; background: none;
+      font-family: 'Pretendard', sans-serif;
+      margin-bottom: 40px;
+      transition: color 0.2s;
+    }
+    .detail-back:hover { color: var(--dark); }
+    .detail-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .detail-img {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 28px; object-fit: cover;
+      background: linear-gradient(135deg, var(--yellow), var(--green));
+    }
+    .detail-img-wrap { position: relative; }
+    .detail-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; }
+    .detail-img-placeholder {
+      width: 100%; aspect-ratio: 4/3;
+      border-radius: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+    }
+    .detail-content .section-tag { margin-bottom: 10px; }
+    .detail-body { color: var(--mid); margin-top: 20px; font-size: 16px; line-height: 1.9; }
+    .detail-keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .kw { padding: 6px 14px; border-radius: 50px; font-size: 12px; font-weight: 700; background: var(--bg); color: var(--mid); border: 1.5px solid rgba(0,0,0,0.08); }
+
+    /* ─── ABOUT 업그레이드 ─── */
+    .about-photo-frame {
+      width: 100%; aspect-ratio: 3/4;
+      border-radius: 32px; overflow: hidden;
+      background: linear-gradient(135deg, var(--pink) 0%, var(--yellow) 100%);
+      box-shadow: 0 20px 60px rgba(58,50,40,0.12);
+      position: relative;
+    }
+    .about-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 32px;
+    }
+    .about-photo-frame .photo-fallback {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px;
+    }
+    .about-text-block { display: flex; flex-direction: column; justify-content: center; gap: 0; }
+    .about-greeting {
+      font-size: clamp(15px, 2vw, 17px);
+      color: var(--mid);
+      line-height: 2;
+      margin-bottom: 28px;
+      white-space: pre-line;
+    }
+    .about-sig {
+      display: flex; flex-direction: column; gap: 2px;
+      padding-top: 24px;
+      border-top: 1.5px solid rgba(58,50,40,0.08);
+    }
+    .about-sig .sig-name { font-size: 17px; font-weight: 800; color: var(--dark); }
+    .about-sig .sig-role { font-size: 12px; color: var(--light); font-weight: 500; letter-spacing: 0.5px; }
+
+    /* ─── FACILITIES 업그레이드 ─── */
+    #facilities { background: var(--white); }
+    .facilities-intro { margin-bottom: 48px; }
+    .facility-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .facility-card {
+      border-radius: 20px; overflow: hidden; position: relative;
+      aspect-ratio: 1;
+    }
+    .facility-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .facility-card:hover img { transform: scale(1.06); }
+    .facility-card-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; font-size: 28px;
+    }
+    .facility-card-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(58,50,40,0.7) 0%, transparent 100%);
+      color: white; font-size: 13px; font-weight: 700;
+      padding: 24px 16px 14px;
+    }
+    .facility-card.large { grid-column: span 2; }
+
+    /* Facility with desc */
+    .facility-item { display: flex; flex-direction: column; gap: 14px; }
+    .facility-item.large { grid-column: span 2; }
+    .facility-desc-box { padding: 4px 4px 0; }
+    .facility-desc-title { font-size: 15px; font-weight: 800; color: var(--dark); margin-bottom: 4px; }
+    .facility-desc-text  { font-size: 13px; color: var(--mid); line-height: 1.7; }
+
+    /* ─── CONTACT / FOOTER ─── */
+    #contact { background: var(--bg); padding-bottom: 0; }
+    .contact-intro { text-align: center; margin-bottom: 48px; }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      margin-bottom: 0;
+    }
+    .contact-card {
+      display: flex; align-items: center; gap: 16px;
+      padding: 22px 24px; border-radius: 18px;
+      background: white; border: 1.5px solid rgba(0,0,0,0.06);
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .contact-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+      overflow: hidden;
+    }
+    .contact-icon img { width: 100%; height: 100%; object-fit: contain; }
+    .contact-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--light); margin-bottom: 2px; }
+    .contact-value { font-size: 14px; font-weight: 700; color: var(--dark); }
+
+    footer {
+      margin-top: 60px;
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      font-size: 12px;
+      padding: 28px 20px;
+      line-height: 1.8;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* ─── FADE-IN ANIMATION ─── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up:nth-child(2) { transition-delay: 0.1s; }
+    .fade-up:nth-child(3) { transition-delay: 0.2s; }
+    .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      header { padding: 0 20px; }
+      nav { display: none; }
+      .ham-btn { display: flex; }
+      .about-grid,
+      .detail-layout { grid-template-columns: 1fr; gap: 36px; }
+      .detail-layout .detail-img-wrap { order: -1; }
+      .facility-grid { grid-template-columns: 1fr 1fr; }
+      .facility-item.large { grid-column: span 2; }
+      .facility-card.large { grid-column: span 2; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 72px 0; }
+      .curriculum-grid { grid-template-columns: 1fr 1fr; }
+      .facility-grid { grid-template-columns: 1fr; }
+      .facility-item.large { grid-column: span 1; }
+      .facility-card.large { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="main-header">
+  <a href="#home" class="logo">
+    <div class="logo-icon">🌿</div>
+    <div class="logo-text">
+      <span class="name">어린이정원</span>
+      <span class="sub">SUJI CHRISTIAN KINDER</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#home">홈</a>
+    <a href="#about">원장 인사말</a>
+    <a href="#curriculum">교육과정</a>
+    <a href="#facilities">시설</a>
+    <a href="#contact">오시는 길</a>
+  </nav>
+  <button class="ham-btn" id="hamBtn" aria-label="메뉴 열기">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMobileNav()">홈</a>
+  <a href="#about" onclick="closeMobileNav()">원장 인사말</a>
+  <a href="#curriculum" onclick="closeMobileNav()">교육과정</a>
+  <a href="#facilities" onclick="closeMobileNav()">시설</a>
+  <a href="#contact" onclick="closeMobileNav()">오시는 길</a>
+</div>
+
+<!-- ═══════════ PAGE 1: HOME ═══════════ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span>🌸</span> 기독교 유아교육 · 수지</div>
+    <h1 class="hero-title">기독유아학교<br><em>어린이정원</em>에<br>오신 것을 환영합니다.</h1>
+    <p class="hero-sub">믿음 위에 세워진 교육, 자연 속에서 자라는 아이들</p>
+    <div class="hero-btns">
+      <a href="#curriculum" class="btn-primary">교육과정 알아보기</a>
+      <a href="#contact" class="btn-secondary">오시는 길</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>SCROLL</span>
+    <span class="scroll-arrow">↓</span>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT / 원장 인사말 ═══════════ -->
+<section id="about" style="background:var(--white);">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:52px;" class="fade-up">
+      <span class="section-tag" style="background:var(--yellow); color:var(--dark);">원장 인사말</span>
+      <h2 class="section-title">어린이정원에 오신 것을<br>환영합니다</h2>
+    </div>
+    <div class="about-grid">
+      <!-- 사진 -->
+      <div class="fade-up">
+        <div class="about-photo-frame">
+          <img src="images/principalimage.jpg" alt="원장 사진"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="photo-fallback" style="display:none;">👩‍🏫</div>
+        </div>
+      </div>
+
+      <!-- 인사말 텍스트 -->
+      <div class="about-text-block fade-up">
+        <p class="about-quote">
+          "아이들이 마음껏 뛰놀고,<br>믿음 안에서 성장할 수 있는<br>따뜻한 어린이정원이 되겠습니다."
+        </p>
+        <p class="about-greeting">안녕하세요. 수지 기독 어린이정원 원장입니다.
+
+저희 어린이정원은 하나님의 사랑 안에서 아이 한 명 한 명을 소중히 여기는 기독교 유아학교입니다. 하와이 열방대학의 성경적 기독교 유아교육과정(Biblical Curriculum)을 기반으로, 신앙·성품·자연·몬테소리·영어교육이 통합된 풍성한 배움의 환경을 제공합니다.
+
+아이들은 매일 예배와 말씀으로 하루를 시작하고, 자연 속 숲놀이와 몬테소리 교구 활동, 영어 뮤지컬 등 다양한 경험을 통해 전인적으로 성장합니다.
+
+부모님의 소중한 자녀를 하나님의 사랑으로 정성껏 돌보겠습니다. 언제든지 방문하셔서 어린이정원의 따뜻한 분위기를 직접 느껴보시길 바랍니다.</p>
+
+        <div class="value-chips" style="margin-bottom:28px;">
+          <span class="chip" style="background:var(--pink)">신앙교육</span>
+          <span class="chip" style="background:var(--yellow)">성품교육</span>
+          <span class="chip" style="background:var(--green)">창조숲교육</span>
+          <span class="chip" style="background:var(--blue)">몬테소리</span>
+          <span class="chip" style="background:var(--pink)">영어교육</span>
+        </div>
+
+        <div class="about-sig">
+          <span class="sig-name">수지 기독 어린이정원 원장</span>
+          <span class="sig-role">SUJI CHRISTIAN KINDERGARTEN · PRINCIPAL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PAGE 2: CURRICULUM OVERVIEW ═══════════ -->
+<section id="curriculum">
+  <div class="container">
+    <div class="curriculum-intro">
+      <span class="section-tag" style="background:var(--green); color:var(--dark);">교육과정</span>
+      <h2 class="section-title">5가지 특별한 교육과정</h2>
+      <p class="section-desc">하나님의 말씀을 중심으로, 아이들의 몸·마음·지성이 함께 자라는 통합적 교육을 제공합니다.</p>
+    </div>
+    <div class="curriculum-grid">
+      <button class="curr-btn fade-up" style="background:var(--pink)" onclick="showDetail('faith')">
+        <div class="curr-icon">✝️</div>
+        <div class="curr-name">신앙교육</div>
+        <div class="curr-short">성경적 기독교 유아교육과정</div>
+      </button>
+      <button class="curr-btn fade-up" style="background:var(--yellow)" onclick="showDetail('character')">
+        <div class="curr-icon">🌟</div>
+        <div class="curr-name">성품교육</div>
+        <div class="curr-short">하나님의 성품을 닮아가는 훈련</div>
+      </button>
+      <button class="curr-btn fade-up" style="background:var(--green)" onclick="showDetail('forest')">
+        <div class="curr-icon">🌿</div>
+        <div class="curr-name">창조숲교육</div>
+        <div class="curr-short">자연 속 생태교육</div>
+      </button>
+      <button class="curr-btn fade-up" style="background:var(--blue)" onclick="showDetail('english1')">
+        <div class="curr-icon">📚</div>
+        <div class="curr-name">영어교육①</div>
+        <div class="curr-short">몬테소리 기반 영어교육</div>
+      </button>
+      <button class="curr-btn fade-up" style="background:var(--pink)" style="opacity:0.8" onclick="showDetail('english2')">
+        <div class="curr-icon">🎭</div>
+        <div class="curr-name">영어교육②</div>
+        <div class="curr-short">뮤지컬·스토리북 활용 영어</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DETAIL: 신앙교육 ─── -->
+<section id="detail-faith" class="curr-detail" style="background:var(--white)">
+  <div class="container">
+    <button class="detail-back" onclick="hideDetail('faith')">← 교육과정으로 돌아가기</button>
+    <div class="detail-layout">
+      <div class="detail-img-wrap">
+        <div class="detail-img-placeholder" style="background:linear-gradient(135deg,var(--pink),var(--yellow))">
+          <img src="images/faith_education.jpg" alt="신앙교육" onerror="this.style.display='none'; this.parentNode.innerHTML='✝️';" />
+        </div>
+      </div>
+      <div class="detail-content">
+        <span class="section-tag" style="background:var(--pink); color:var(--dark);">신앙교육</span>
+        <h2 class="section-title" style="font-size:clamp(24px,4vw,38px)">말씀 위에 세워지는<br>전인교육</h2>
+        <p class="detail-body">
+          유아교육과정(신체운동·건강 영역, 의사소통, 사회관계, 예술경험, 자연탐구)이 하와이 열방대학의 성경적 기독교 유아교육과정(Biblical Curriculum) 안에서 통합되어, 연령별·수준별 교육과정으로 운영됩니다.<br><br>
+          매일 예배와 말씀 등 신앙교육을 통해 아이들의 인성교육이 이루어지며, 하나님의 사랑 안에서 건강하게 성장하도록 돕습니다.
+        </p>
+        <div class="detail-keywords">
+          <span class="kw">신체운동·건강</span><span class="kw">의사소통</span><span class="kw">사회관계</span>
+          <span class="kw">예술경험</span><span class="kw">자연탐구</span><span class="kw">매일예배</span>
+          <span class="kw">Biblical Curriculum</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DETAIL: 성품교육 ─── -->
+<section id="detail-character" class="curr-detail" style="background:var(--bg)">
+  <div class="container">
+    <button class="detail-back" onclick="hideDetail('character')">← 교육과정으로 돌아가기</button>
+    <div class="detail-layout">
+      <div class="detail-img-wrap">
+        <div class="detail-img-placeholder" style="background:linear-gradient(135deg,var(--yellow),var(--green))">
+          <img src="images/character_education.jpg" alt="성품교육" onerror="this.style.display='none'; this.parentNode.innerHTML='🌟';" />
+        </div>
+      </div>
+      <div class="detail-content">
+        <span class="section-tag" style="background:var(--yellow); color:var(--dark);">성품교육</span>
+        <h2 class="section-title" style="font-size:clamp(24px,4vw,38px)">하나님의 성품을<br>닮아가는 아이들</h2>
+        <p class="detail-body">
+          유아 주변의 다양한 관계 속에서 반드시 갖추어야 할 성품을 일상 상황 속에서 활동과 경험을 통하여, 성경에 기초한 하나님의 성품을 자연스럽게 훈련합니다.<br><br>
+          관계 및 인격 형성을 도우며, 아이가 스스로 성품을 내면화하도록 이끕니다.
+        </p>
+        <div class="detail-keywords">
+          <span class="kw">순종</span><span class="kw">경청</span><span class="kw">존중</span>
+          <span class="kw">지혜</span><span class="kw">절제</span><span class="kw">인내</span>
+          <span class="kw">감사</span><span class="kw">배려</span><span class="kw">정직</span>
+          <span class="kw">바른 언어 사용</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DETAIL: 창조숲교육 ─── -->
+<section id="detail-forest" class="curr-detail" style="background:var(--white)">
+  <div class="container">
+    <button class="detail-back" onclick="hideDetail('forest')">← 교육과정으로 돌아가기</button>
+    <div class="detail-layout">
+      <div class="detail-img-wrap">
+        <div class="detail-img-placeholder" style="background:linear-gradient(135deg,var(--green),var(--blue))">
+          <img src="images/forest_education.jpg" alt="창조숲교육" onerror="this.style.display='none'; this.parentNode.innerHTML='🌿';" />
+        </div>
+      </div>
+      <div class="detail-content">
+        <span class="section-tag" style="background:var(--green); color:var(--dark);">창조숲교육</span>
+        <h2 class="section-title" style="font-size:clamp(24px,4vw,38px)">하나님이 창조하신<br>자연 속에서 배우다</h2>
+        <p class="detail-body">
+          창조숲 교육은 하나님이 창조하신 자연 속에서 치유와 안정감을 경험하며 동식물 생태를 탐구해 생명의 소중함을 깨닫도록 돕는 프로그램입니다.<br><br>
+          매일 산책·숲놀이·바깥놀이·텃밭·꽃밭 가꾸기·자연물 활동 등을 통해 유아가 스스로 주도하는 놀이를 회복하며, 정신·신체 건강과 어린이다운 자아존중감을 성장시키는 자연생태교육입니다.
+        </p>
+        <div class="detail-keywords">
+          <span class="kw">산책·숲놀이</span><span class="kw">텃밭 가꾸기</span><span class="kw">꽃밭</span>
+          <span class="kw">자연물 활동</span><span class="kw">생태탐구</span><span class="kw">자기주도놀이</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DETAIL: 영어교육① (몬테소리) ─── -->
+<section id="detail-english1" class="curr-detail" style="background:var(--bg)">
+  <div class="container">
+    <button class="detail-back" onclick="hideDetail('english1')">← 교육과정으로 돌아가기</button>
+    <div class="detail-layout">
+      <div class="detail-img-wrap">
+        <div class="detail-img-placeholder" style="background:linear-gradient(135deg,var(--blue),var(--pink))">
+          <img src="images/english1_education.jpg" alt="영어교육1" onerror="this.style.display='none'; this.parentNode.innerHTML='📚';" />
+        </div>
+      </div>
+      <div class="detail-content">
+        <span class="section-tag" style="background:var(--blue); color:var(--dark);">영어교육 ①</span>
+        <h2 class="section-title" style="font-size:clamp(24px,4vw,38px)">몬테소리 감각 교구로<br>자연스럽게 영어를</h2>
+        <p class="detail-body">
+          미국 몬테소리 교육과정을 기반으로 감각 교구와 단계별(Pink–Green) 학습자료를 활용해 유아의 개인차를 존중하며 듣기·말하기·읽기·쓰기를 자연스럽게 익히는 영어교육입니다.<br><br>
+          교구 활동, 역할놀이, 뮤지컬·스토리북 등 다양한 경험을 통해 회화 능력을 반복·응용하며 확장해 나가는 나선형 교육을 제공합니다.
+        </p>
+        <div class="detail-keywords">
+          <span class="kw">몬테소리 교구</span><span class="kw">Pink–Green 단계</span>
+          <span class="kw">듣기·말하기</span><span class="kw">읽기·쓰기</span>
+          <span class="kw">역할놀이</span><span class="kw">나선형 교육</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DETAIL: 영어교육② ─── -->
+<section id="detail-english2" class="curr-detail" style="background:var(--white)">
+  <div class="container">
+    <button class="detail-back" onclick="hideDetail('english2')">← 교육과정으로 돌아가기</button>
+    <div class="detail-layout">
+      <div class="detail-img-wrap">
+        <div class="detail-img-placeholder" style="background:linear-gradient(135deg,var(--pink),var(--blue))">
+          <img src="images/english2_education.jpg" alt="영어교육2" onerror="this.style.display='none'; this.parentNode.innerHTML='🎭';" />
+        </div>
+      </div>
+      <div class="detail-content">
+        <span class="section-tag" style="background:var(--pink); color:var(--dark);">영어교육 ②</span>
+        <h2 class="section-title" style="font-size:clamp(24px,4vw,38px)">뮤지컬·스토리북으로<br>즐겁게 배우는 영어</h2>
+        <p class="detail-body">
+          미국 몬테소리 교육과정을 기반으로 감각 교구와 단계별(Pink–Green) 학습자료를 활용해 유아의 개인차를 존중하며 듣기·말하기·읽기·쓰기를 자연스럽게 익히는 영어교육입니다.<br><br>
+          교구 활동, 역할놀이, 뮤지컬·스토리북 등 다양한 경험을 통해 회화 능력을 반복·응용하며 확장해 나가는 나선형 교육을 제공합니다.
+        </p>
+        <div class="detail-keywords">
+          <span class="kw">뮤지컬</span><span class="kw">스토리북</span>
+          <span class="kw">회화 반복</span><span class="kw">Pink–Green 단계</span>
+          <span class="kw">역할놀이</span><span class="kw">나선형 확장</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FACILITIES ═══════════ -->
+<section id="facilities" style="background:var(--bg); padding-top:100px; padding-bottom:100px;">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:52px;" class="fade-up">
+      <span class="section-tag" style="background:var(--blue); color:var(--dark);">시설 안내</span>
+      <h2 class="section-title">아이들이 사랑하는<br>어린이정원의 공간들</h2>
+      <p class="section-desc" style="margin:0 auto;">안전하고 아름다운 환경에서 아이들이 마음껏 배우고 뛰어놉니다.</p>
+    </div>
+
+    <!-- 대표 사진 (wide) -->
+    <div class="fade-up" style="margin-bottom:32px;">
+      <div class="facility-card" style="aspect-ratio:21/9; border-radius:24px;">
+        <div class="facility-card-placeholder" style="background:linear-gradient(135deg,var(--green),var(--blue)); height:100%;">
+          <img src="images/facility_main.jpg" alt="메인 교실" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
+        </div>
+        <div class="facility-card-label">메인 교실</div>
+      </div>
+      <div class="facility-desc-box" style="padding:14px 4px 0;">
+        <div class="facility-desc-title">메인 교실</div>
+        <div class="facility-desc-text">아이들이 하루의 대부분을 보내는 따뜻한 공간입니다. 몬테소리 교구와 다양한 놀이 자료가 가득하며, 연령별로 세분화된 환경에서 아이들이 스스로 탐구하고 배웁니다.</div>
+      </div>
+    </div>
+
+    <!-- 하단 2×2 그리드 -->
+    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;">
+
+      <div class="facility-item fade-up">
+        <div class="facility-card" style="aspect-ratio:4/3; border-radius:20px;">
+          <div class="facility-card-placeholder" style="background:linear-gradient(135deg,var(--pink),var(--yellow)); height:100%;">
+            <img src="images/facility_garden.jpg" alt="자연 정원" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
+          </div>
+          <div class="facility-card-label">자연 정원 · 텃밭</div>
+        </div>
+        <div class="facility-desc-box">
+          <div class="facility-desc-title">자연 정원 · 텃밭</div>
+          <div class="facility-desc-text">아이들이 직접 씨앗을 심고 꽃과 채소를 가꾸는 공간입니다. 자연의 변화를 몸으로 느끼며 생명의 소중함을 배웁니다.</div>
+        </div>
+      </div>
+
+      <div class="facility-item fade-up">
+        <div class="facility-card" style="aspect-ratio:4/3; border-radius:20px;">
+          <div class="facility-card-placeholder" style="background:linear-gradient(135deg,var(--yellow),var(--green)); height:100%;">
+            <img src="images/facility_montessori.jpg" alt="몬테소리 교실" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
+          </div>
+          <div class="facility-card-label">몬테소리 교실</div>
+        </div>
+        <div class="facility-desc-box">
+          <div class="facility-desc-title">몬테소리 교실</div>
+          <div class="facility-desc-text">일상·감각·수학·언어·문화 영역의 몬테소리 교구가 체계적으로 구비된 교실입니다. 아이가 스스로 교구를 선택하며 자기주도적으로 학습합니다.</div>
+        </div>
+      </div>
+
+      <div class="facility-item fade-up">
+        <div class="facility-card" style="aspect-ratio:4/3; border-radius:20px;">
+          <div class="facility-card-placeholder" style="background:linear-gradient(135deg,var(--blue),var(--pink)); height:100%;">
+            <img src="images/facility_english.jpg" alt="영어 교실" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
+          </div>
+          <div class="facility-card-label">영어 교실</div>
+        </div>
+        <div class="facility-desc-box">
+          <div class="facility-desc-title">영어 교실</div>
+          <div class="facility-desc-text">뮤지컬, 스토리북, 역할놀이 등 다양한 활동이 이루어지는 영어 전용 교실입니다. 자연스럽고 즐거운 분위기 속에서 영어에 친숙해집니다.</div>
+        </div>
+      </div>
+
+      <div class="facility-item fade-up">
+        <div class="facility-card" style="aspect-ratio:4/3; border-radius:20px;">
+          <div class="facility-card-placeholder" style="background:linear-gradient(135deg,var(--green),var(--yellow)); height:100%;">
+            <img src="images/facility_outdoor.jpg" alt="야외 놀이터" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
+          </div>
+          <div class="facility-card-label">야외 놀이터</div>
+        </div>
+        <div class="facility-desc-box">
+          <div class="facility-desc-title">야외 놀이터</div>
+          <div class="facility-desc-text">매일 바깥놀이와 숲놀이가 이루어지는 넓고 안전한 야외 공간입니다. 아이들이 자유롭게 뛰어놀며 신체와 정서를 건강하게 발달시킵니다.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT / FOOTER ═══════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-intro fade-up">
+      <span class="section-tag" style="background:var(--pink); color:var(--dark);">Contact Us</span>
+      <h2 class="section-title">언제든지 연락 주세요</h2>
+      <p class="section-desc">궁금한 점이 있으시면 아래 채널을 통해 편하게 문의해 주세요.</p>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/suji_christiankinder" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-radius:12px;">
+          <img src="images/icon_instagram.png" alt="instagram"
+            onerror="this.outerHTML='<span style=\'font-size:22px;\'>📸</span>'" />
+        </div>
+        <div>
+          <div class="contact-label">INSTAGRAM</div>
+          <div class="contact-value">@suji_christiankinder</div>
+        </div>
+      </a>
+
+      <!-- Phone -->
+      <a href="tel:031-262-3615" class="contact-card fade-up">
+        <div class="contact-icon" style="background:var(--green);">
+          <img src="images/icon_phone.png" alt="phone"
+            onerror="this.outerHTML='<span style=\'font-size:22px;\'>📞</span>'" />
+        </div>
+        <div>
+          <div class="contact-label">PHONE</div>
+          <div class="contact-value">031) 262-3615</div>
+        </div>
+      </a>
+
+      <!-- Naver Cafe -->
+      <a href="https://cafe.naver.com/christiankinder" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon" style="background:#03c75a;">
+          <img src="images/icon_naver.png" alt="naver cafe"
+            onerror="this.outerHTML='<span style=\'font-size:22px; color:white; font-weight:700;\'>N</span>'" />
+        </div>
+        <div>
+          <div class="contact-label">NAVER CAFE</div>
+          <div class="contact-value">어린이정원 카페</div>
+        </div>
+      </a>
+
+      <!-- Naver Map -->
+      <a href="https://naver.me/xktBnbTV" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon" style="background:#03c75a;">
+          <img src="images/icon_navermap.png" alt="naver map"
+            onerror="this.outerHTML='<span style=\'font-size:22px;\'>📍</span>'" />
+        </div>
+        <div>
+          <div class="contact-label">NAVER MAP</div>
+          <div class="contact-value">오시는 길 보기</div>
+        </div>
+      </a>
+
+      <!-- 추가 연락처 자리 (주석 해제 후 사용) -->
+      <!-- 
+      <a href="#" target="_blank" class="contact-card fade-up">
+        <div class="contact-icon" style="background:var(--yellow);">
+          <img src="images/icon_kakao.png" alt="kakao"
+            onerror="this.outerHTML='<span>💬</span>'" />
+        </div>
+        <div>
+          <div class="contact-label">KAKAO</div>
+          <div class="contact-value">카카오 채널명</div>
+        </div>
+      </a>
+      -->
+
+    </div>
+  </div>
+
+  <footer>
+    <strong>수지 기독 어린이정원</strong> · Suji Christian Kindergarten<br>
+    © 2025 sujichristiankinder.com · All rights reserved.
+  </footer>
+</section>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+  // Header shadow on scroll
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile nav
+  const hamBtn = document.getElementById('hamBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  hamBtn.addEventListener('click', () => {
+    mobileNav.classList.toggle('open');
+  });
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+  }
+
+  // Curriculum detail show/hide
+  let currentDetail = null;
+  function showDetail(name) {
+    // Hide curriculum section, show detail
+    document.getElementById('curriculum').style.display = 'none';
+    if (currentDetail) document.getElementById('detail-' + currentDetail).classList.remove('active');
+    currentDetail = name;
+    document.getElementById('detail-' + name).classList.add('active');
+    window.scrollTo({ top: document.getElementById('detail-' + name).offsetTop - 80, behavior: 'smooth' });
+  }
+  function hideDetail(name) {
+    document.getElementById('detail-' + name).classList.remove('active');
+    document.getElementById('curriculum').style.display = '';
+    currentDetail = null;
+    setTimeout(() => {
+      document.getElementById('curriculum').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 50);
+  }
+
+  // Fade-up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
